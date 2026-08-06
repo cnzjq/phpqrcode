@@ -8,6 +8,30 @@ namespace qrcode;
 
 class QRcode
 {
+    // ---- Instance Properties ----
+    
+    private $value = '';
+    private $level = self::LEVEL_L;
+    private $size = 200;
+    private $padding = 10;
+    private $foreground = [0, 0, 0];
+    private $background = [255, 255, 255];
+    private $logo = null;
+    private $logoSize = 0.22;
+
+    private $buffer = [];
+    private $width = 0;
+    private $version = 0;
+    private $maskArr = [];
+    private $dataBlock = 0;
+    private $eccBlock = 0;
+    private $neccBlock1 = 0;
+    private $neccBlock2 = 0;
+    private $ecc = [];
+    private $stringBuffer = [];
+    private $polynomial = [];
+    private $badness = [];
+
     const LEVEL_L = 1;
     const LEVEL_M = 2;
     const LEVEL_Q = 3;
@@ -115,30 +139,6 @@ class QRcode
         0x9a6, 0x683, 0x8c9, 0x7ec, 0xec4, 0x1e1, 0xfab, 0x08e, 0xc1a, 0x33f, 0xd75, 0x250, 0x9d5,
         0x6f0, 0x8ba, 0x79f, 0xb0b, 0x42e, 0xa64, 0x541, 0xc69,
     ];
-
-    // ---- Instance Properties ----
-
-    private $value = '';
-    private $level = self::LEVEL_L;
-    private $size = 200;
-    private $padding = 10;
-    private $foreground = [0, 0, 0];
-    private $background = [255, 255, 255];
-    private $logo = null;
-    private $logoSize = 0.22;
-
-    private $buffer = [];
-    private $width = 0;
-    private $version = 0;
-    private $maskArr = [];
-    private $dataBlock = 0;
-    private $eccBlock = 0;
-    private $neccBlock1 = 0;
-    private $neccBlock2 = 0;
-    private $ecc = [];
-    private $stringBuffer = [];
-    private $polynomial = [];
-    private $badness = [];
 
     // ---- Public API ----
 

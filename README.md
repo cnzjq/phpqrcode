@@ -86,7 +86,7 @@ $qr->toImage('qrcode_with_logo.png');
 | `value`    | string            | `''`      | 二维码内容                                   |
 | `size`     | int               | `200`     | 二维码图片大小（像素）                       |
 | `level`    | string            | `'L'`     | 纠错级别：`L`、`M`、`Q`、`H`                |
-| `padding`  | int               | `null`    | 内边距（像素），null 则自动计算              |
+| `padding`  | int               | `10`      | 内边距，默认10（像素）                      |
 | `foreground` | string/array    | `[0,0,0]` | 前景色，支持 RGB 数组或 HEX 颜色字符串       |
 | `background` | string/array    | `[255,255,255]` | 背景色，支持 RGB 数组或 HEX 颜色字符串  |
 | `logo`     | string            | `null`    | Logo 图片路径                                |
@@ -110,8 +110,3 @@ php -S localhost:8000
 ├── example.php   # 示例文件
 └── README.md     # 说明文档
 ```
-
-## 作者
-
-- **张俊强**
-- 版本：1.0.0
